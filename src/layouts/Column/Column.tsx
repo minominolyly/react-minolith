@@ -12,45 +12,32 @@ export default function Column<
   PropsType extends BaseColumnProps<BaseComponentColorNameType> =
     ColumnProps<BaseComponentColorNameType>,
 >(props: PropsType): ReactElement {
-  const assignedProps = {
-    ...props,
-    fore: undefined,
-    back: undefined,
-    highlighter: undefined,
-    border: undefined,
-    positioning: undefined,
-    sizing: undefined,
-    spacing: undefined,
-    className: undefined,
-    css: undefined,
-    as: undefined,
-  };
-
-  delete assignedProps["isFull"];
-  delete assignedProps["size"];
-  delete assignedProps["sizeXSmall"];
-  delete assignedProps["sizeSmallOrLess"];
-  delete assignedProps["sizeSmall"];
-  delete assignedProps["sizeSmallOrMore"];
-  delete assignedProps["sizeMediumOrLess"];
-  delete assignedProps["sizeMedium"];
-  delete assignedProps["sizeMediumOrMore"];
-  delete assignedProps["sizeLargeOrLess"];
-  delete assignedProps["sizeLarge"];
-  delete assignedProps["sizeLargeOrMore"];
-  delete assignedProps["sizeXLarge"];
-  //#region BaseComponentProps
-  delete assignedProps["fore"];
-  delete assignedProps["back"];
-  delete assignedProps["highlighter"];
-  delete assignedProps["border"];
-  delete assignedProps["positioning"];
-  delete assignedProps["sizing"];
-  delete assignedProps["spacing"];
-  delete assignedProps["className"];
-  delete assignedProps["css"];
-  delete assignedProps["as"];
-  //#endregion BaseComponentProps
+  const {
+    fore: fore,
+    back: back,
+    highlighter: highlighter,
+    border: border,
+    positioning: positioning,
+    sizing: sizing,
+    spacing: spacing,
+    className: className,
+    css: _css,
+    as: _as,
+    isFull: isFull,
+    size: size,
+    sizeXSmall: sizeXSmall,
+    sizeSmallOrLess: sizeSmallOrLess,
+    sizeSmall: sizeSmall,
+    sizeSmallOrMore: sizeSmallOrMore,
+    sizeMediumOrLess: sizeMediumOrLess,
+    sizeMedium: sizeMedium,
+    sizeMediumOrMore: sizeMediumOrMore,
+    sizeLargeOrLess: sizeLargeOrLess,
+    sizeLarge: sizeLarge,
+    sizeLargeOrMore: sizeLargeOrMore,
+    sizeXLarge: sizeXLarge,
+    ...assignedProps
+  } = props;
 
   const assignedClassNames: string[] = [classNames["column"]];
 

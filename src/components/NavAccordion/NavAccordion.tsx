@@ -12,43 +12,30 @@ export default function NavAccordion<
   PropsType extends BaseNavAccordionProps<BaseComponentColorNameType> =
     NavAccordionProps<BaseComponentColorNameType>,
 >(props: PropsType): ReactElement {
-  const assignedProps = {
-    ...props,
-    fore: undefined,
-    back: undefined,
-    highlighter: undefined,
-    border: undefined,
-    positioning: undefined,
-    sizing: undefined,
-    spacing: undefined,
-    className: undefined,
-    css: undefined,
-    as: undefined,
-  };
-
-  delete assignedProps["isXSmall"];
-  delete assignedProps["isSmallOrLess"];
-  delete assignedProps["isSmall"];
-  delete assignedProps["isSmallOrMore"];
-  delete assignedProps["isMediumOrLess"];
-  delete assignedProps["isMedium"];
-  delete assignedProps["isMediumOrMore"];
-  delete assignedProps["isLargeOrLess"];
-  delete assignedProps["isLarge"];
-  delete assignedProps["isLargeOrMore"];
-  delete assignedProps["isXLarge"];
-  //#region BaseComponentProps
-  delete assignedProps["fore"];
-  delete assignedProps["back"];
-  delete assignedProps["highlighter"];
-  delete assignedProps["border"];
-  delete assignedProps["positioning"];
-  delete assignedProps["sizing"];
-  delete assignedProps["spacing"];
-  delete assignedProps["className"];
-  delete assignedProps["css"];
-  delete assignedProps["as"];
-  //#endregion BaseComponentProps
+  const {
+    fore: fore,
+    back: back,
+    highlighter: highlighter,
+    border: border,
+    positioning: positioning,
+    sizing: sizing,
+    spacing: spacing,
+    className: className,
+    css: _css,
+    as: _as,
+    isXSmall: isXSmall,
+    isSmallOrLess: isSmallOrLess,
+    isSmall: isSmall,
+    isSmallOrMore: isSmallOrMore,
+    isMediumOrLess: isMediumOrLess,
+    isMedium: isMedium,
+    isMediumOrMore: isMediumOrMore,
+    isLargeOrLess: isLargeOrLess,
+    isLarge: isLarge,
+    isLargeOrMore: isLargeOrMore,
+    isXLarge: isXLarge,
+    ...assignedProps
+  } = props;
 
   const assignedClassNames: string[] = [classNames["nav-accordion"]];
 

@@ -170,6 +170,12 @@ export * from "./NavMenuItem";
 export { default as NavStatic } from "./NavStatic";
 export * from "./NavStatic";
 
+export { default as OrderedList } from "./OrderedList";
+export * from "./OrderedList";
+
+export { default as OrderedListItem } from "./OrderedListItem";
+export * from "./OrderedListItem";
+
 export { default as Output } from "./Output";
 export * from "./Output";
 
@@ -205,3 +211,9 @@ export * from "./Span";
 
 export { default as Textarea } from "./Textarea";
 export * from "./Textarea";
+
+export { default as UnorderedList } from "./UnorderedList";
+export * from "./UnorderedList";
+
+export { default as UnorderedListItem } from "./UnorderedListItem";
+export * from "./UnorderedListItem";

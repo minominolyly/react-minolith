@@ -13,14 +13,10 @@ export default function Minolith<
   PropsType extends BaseMinolithProps<BaseComponentColorNameType> =
     MinolithProps<BaseComponentColorNameType>,
 >(props: PropsType): ReactElement {
-  const assignedProps = {
-    ...props,
-  };
+  const { ...assignedProps } = props;
 
   return (
-    <MinolithColorSchemeContext.Provider
-      value={assignedProps.colorScheme ? assignedProps.colorScheme : "light"}
-    >
+    <MinolithColorSchemeContext.Provider value={assignedProps.colorScheme}>
       <Tabula<BaseComponentColorNameType> {...assignedProps} />
     </MinolithColorSchemeContext.Provider>
   );

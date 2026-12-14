@@ -12,33 +12,21 @@ export default function Heading<
   PropsType extends BaseHeadingProps<BaseComponentColorNameType> =
     HeadingProps<BaseComponentColorNameType>,
 >(props: PropsType): ReactElement {
-  const assignedProps = {
-    ...props,
-    fore: undefined,
-    back: undefined,
-    highlighter: undefined,
-    border: undefined,
-    positioning: undefined,
-    sizing: undefined,
-    spacing: undefined,
-    className: undefined,
-    css: undefined,
-    as: undefined,
-  };
+  const {
+    fore: fore,
+    back: back,
+    highlighter: highlighter,
+    border: border,
+    positioning: positioning,
+    sizing: sizing,
+    spacing: spacing,
+    className: className,
+    css: _css,
+    as: _as,
+    level: _level,
+    ...assignedProps
+  } = props;
 
-  delete assignedProps["level"];
-  //#region BaseComponentProps
-  delete assignedProps["fore"];
-  delete assignedProps["back"];
-  delete assignedProps["highlighter"];
-  delete assignedProps["border"];
-  delete assignedProps["positioning"];
-  delete assignedProps["sizing"];
-  delete assignedProps["spacing"];
-  delete assignedProps["className"];
-  delete assignedProps["css"];
-  delete assignedProps["as"];
-  //#endregion BaseComponentProps
   const level = props.level;
   const assignedClassNames: string[] = [classNames[`heading-${props.level}`]];
 

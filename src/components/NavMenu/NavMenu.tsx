@@ -12,33 +12,20 @@ export default function NavMenu<
   PropsType extends BaseNavMenuProps<BaseComponentColorNameType> =
     NavMenuProps<BaseComponentColorNameType>,
 >(props: PropsType): ReactElement {
-  const assignedProps = {
-    ...props,
-    fore: undefined,
-    back: undefined,
-    highlighter: undefined,
-    border: undefined,
-    positioning: undefined,
-    sizing: undefined,
-    spacing: undefined,
-    className: undefined,
-    css: undefined,
-    as: undefined,
-  };
-
-  delete assignedProps["isActive"];
-  //#region BaseComponentProps
-  delete assignedProps["fore"];
-  delete assignedProps["back"];
-  delete assignedProps["highlighter"];
-  delete assignedProps["border"];
-  delete assignedProps["positioning"];
-  delete assignedProps["sizing"];
-  delete assignedProps["spacing"];
-  delete assignedProps["className"];
-  delete assignedProps["css"];
-  delete assignedProps["as"];
-  //#endregion BaseComponentProps
+  const {
+    fore: fore,
+    back: back,
+    highlighter: highlighter,
+    border: border,
+    positioning: positioning,
+    sizing: sizing,
+    spacing: spacing,
+    className: className,
+    css: _css,
+    as: _as,
+    isActive: isActive,
+    ...assignedProps
+  } = props;
 
   const assignedClassNames: string[] = [classNames["nav-menu"]];
 

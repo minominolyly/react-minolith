@@ -5,6 +5,6 @@ export default interface HamburgerProps<
   BaseComponentColorNameType extends string,
 >
   extends
-    ClassAttributes<HTMLDivElement>,
-    HTMLAttributes<HTMLDivElement>,
+    ClassAttributes<HTMLButtonElement>,
+    HTMLAttributes<HTMLButtonElement>,
     BaseHamburgerProps<BaseComponentColorNameType> {}

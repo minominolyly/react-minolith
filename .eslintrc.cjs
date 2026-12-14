@@ -22,6 +22,12 @@ module.exports = {
   },
   plugins: ["react-refresh"],
   rules: {
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        ignoreRestSiblings: true,
+      },
+    ],
     "react-refresh/only-export-components": [
       "warn",
       {

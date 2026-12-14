@@ -13,36 +13,23 @@ export default function Hamburger<
   PropsType extends BaseHamburgerProps<BaseComponentColorNameType> =
     HamburgerProps<BaseComponentColorNameType>,
 >(props: PropsType): ReactElement {
-  const assignedProps = {
-    ...props,
-    fore: undefined,
-    back: undefined,
-    highlighter: undefined,
-    border: undefined,
-    positioning: undefined,
-    sizing: undefined,
-    spacing: undefined,
-    className: undefined,
-    css: undefined,
-    as: undefined,
-  };
-
-  delete assignedProps["colorName"];
-  delete assignedProps["isActive"];
-  delete assignedProps["crownInner"];
-  delete assignedProps["heelInner"];
-  //#region BaseComponentProps
-  delete assignedProps["fore"];
-  delete assignedProps["back"];
-  delete assignedProps["highlighter"];
-  delete assignedProps["border"];
-  delete assignedProps["positioning"];
-  delete assignedProps["sizing"];
-  delete assignedProps["spacing"];
-  delete assignedProps["className"];
-  delete assignedProps["css"];
-  delete assignedProps["as"];
-  //#endregion BaseComponentProps
+  const {
+    fore: fore,
+    back: back,
+    highlighter: highlighter,
+    border: border,
+    positioning: positioning,
+    sizing: sizing,
+    spacing: spacing,
+    className: className,
+    css: _css,
+    as: _as,
+    colorName: colorName,
+    isActive: isActive,
+    crownInner: crownInner,
+    heelInner: heelInner,
+    ...assignedProps
+  } = props;
 
   const assignedClassNames = [classNames["hamburger"]];
 
@@ -85,7 +72,7 @@ export default function Hamburger<
       <span className={classNames["heel"]}>{props.heelInner}</span>
     </props.as>
   ) : (
-    <div
+    <button
       {...assignedProps}
       role="button"
       className={assignedClassNames.join(" ")}
@@ -96,6 +83,6 @@ export default function Hamburger<
       <span className={classNames["club"]} aria-hidden="true"></span>
       <span className={classNames["lowerpatty"]} aria-hidden="true"></span>
       <span className={classNames["heel"]}>{props.heelInner}</span>
-    </div>
+    </button>
   );
 }
