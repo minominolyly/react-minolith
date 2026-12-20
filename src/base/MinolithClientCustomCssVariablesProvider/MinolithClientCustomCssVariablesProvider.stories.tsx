@@ -178,8 +178,10 @@ function genMinolithCssVariables<
 >(): MinolithCssVariables<BaseComponentColorNameType> {
   return {
     typography: {
-      fontFamily: {
-        main: `游明朝, Yu Mincho, YuMincho, Hiragino Mincho Pro, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol`,
+      font: {
+        family: {
+          main: `游明朝, Yu Mincho, YuMincho, Hiragino Mincho Pro, serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol`,
+        },
       },
     },
     color: {

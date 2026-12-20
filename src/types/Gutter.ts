@@ -1,9 +1,11 @@
+import type { Property } from "csstype";
+
 type Gutter =
-  | `${number}rem`
+  | Property.Padding
   | number
   | {
-      x?: `${number}rem` | number;
-      y?: `${number}rem` | number;
+      x?: Property.Padding | number;
+      y?: Property.Padding | number;
     };
 
 export type { Gutter as default };

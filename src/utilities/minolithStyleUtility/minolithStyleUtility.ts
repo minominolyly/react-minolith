@@ -616,155 +616,127 @@ function getRootStyles<BaseComponentColorNameType extends string>(
 
     if (cssVariableSetting.typography) {
       const typography = cssVariableSetting.typography;
-      if (typography.fontFamily) {
-        if (typography.fontFamily.sansSerif) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-family-sans-serif: ${typography.fontFamily.sansSerif};`,
-          );
+      if (typography.font) {
+        if (typography.font.family) {
+          if (typography.font.family.sansSerif) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-sans-serif: ${typography.font.family.sansSerif};`,
+            );
+          }
+          if (typography.font.family.serif) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-serif: ${typography.font.family.serif};`,
+            );
+          }
+          if (typography.font.family.monospace) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-monospace: ${typography.font.family.monospace};`,
+            );
+          }
+          if (typography.font.family.main) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-main: ${typography.font.family.main};`,
+            );
+          }
+          if (typography.font.family.accent) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-accent: ${typography.font.family.accent};`,
+            );
+          }
+          if (typography.font.family.code) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-code: ${typography.font.family.code};`,
+            );
+          }
         }
-        if (typography.fontFamily.serif) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-family-serif: ${typography.fontFamily.serif};`,
-          );
+        if (typography.font.size) {
+          if (typography.font.size.xsmall) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-xsmall: ${typography.font.size.xsmall};`,
+            );
+          }
+          if (typography.font.size.small) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-small: ${typography.font.size.small};`,
+            );
+          }
+          if (typography.font.size.normal) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-normal: ${typography.font.size.normal};`,
+            );
+          }
+          if (typography.font.size.medium) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-medium: ${typography.font.size.medium};`,
+            );
+          }
+          if (typography.font.size.large) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-large: ${typography.font.size.large};`,
+            );
+          }
+          if (typography.font.size.xlarge) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-xlarge: ${typography.font.size.xlarge};`,
+            );
+          }
+          if (typography.font.size.xxlarge) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-xxlarge: ${typography.font.size.xxlarge};`,
+            );
+          }
+          if (typography.font.size.xxxlarge) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-xxxlarge: ${typography.font.size.xxxlarge};`,
+            );
+          }
+          if (typography.font.size.xxxxlarge) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-xxxxlarge: ${typography.font.size.xxxxlarge};`,
+            );
+          }
+          if (typography.font.size.xxxxxlarge) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-size-xxxxxlarge: ${typography.font.size.xxxxxlarge};`,
+            );
+          }
         }
-        if (typography.fontFamily.monospace) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-family-monospace: ${typography.fontFamily.monospace};`,
-          );
-        }
-        if (typography.fontFamily.main) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-family-main: ${typography.fontFamily.main};`,
-          );
-        }
-        if (typography.fontFamily.heading) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-family-heading: ${typography.fontFamily.heading};`,
-          );
-        }
-        if (typography.fontFamily.code) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-family-code: ${typography.fontFamily.code};`,
-          );
-        }
-      }
-      if (typography.fontSize) {
-        if (typography.fontSize.xsmall) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-xsmall: ${typography.fontSize.xsmall};`,
-          );
-        }
-        if (typography.fontSize.small) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-small: ${typography.fontSize.small};`,
-          );
-        }
-        if (typography.fontSize.normal) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-normal: ${typography.fontSize.normal};`,
-          );
-        }
-        if (typography.fontSize.medium) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-medium: ${typography.fontSize.medium};`,
-          );
-        }
-        if (typography.fontSize.large) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-large: ${typography.fontSize.large};`,
-          );
-        }
-        if (typography.fontSize.xlarge) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-xlarge: ${typography.fontSize.xlarge};`,
-          );
-        }
-        if (typography.fontSize.xxlarge) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-xxlarge: ${typography.fontSize.xxlarge};`,
-          );
-        }
-        if (typography.fontSize.xxxlarge) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-xxxlarge: ${typography.fontSize.xxxlarge};`,
-          );
-        }
-        if (typography.fontSize.xxxxlarge) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-xxxxlarge: ${typography.fontSize.xxxxlarge};`,
-          );
-        }
-        if (typography.fontSize.xxxxxlarge) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-size-xxxxxlarge: ${typography.fontSize.xxxxxlarge};`,
-          );
-        }
-      }
-      if (typography.fontWeight) {
-        if (typography.fontWeight.light) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-weight-light: ${typography.fontWeight.light};`,
-          );
-        }
-        if (typography.fontWeight.normal) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-weight-normal: ${typography.fontWeight.normal};`,
-          );
-        }
-        if (typography.fontWeight.medium) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-weight-medium: ${typography.fontWeight.medium};`,
-          );
-        }
-        if (typography.fontWeight.semibold) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-weight-semibold: ${typography.fontWeight.semibold};`,
-          );
-        }
-        if (typography.fontWeight.bold) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-weight-bold: ${typography.fontWeight.bold};`,
-          );
+        if (typography.font.weight) {
+          if (typography.font.weight.light) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-weight-light: ${typography.font.weight.light};`,
+            );
+          }
+          if (typography.font.weight.normal) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-weight-normal: ${typography.font.weight.normal};`,
+            );
+          }
+          if (typography.font.weight.medium) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-weight-medium: ${typography.font.weight.medium};`,
+            );
+          }
+          if (typography.font.weight.semibold) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-weight-semibold: ${typography.font.weight.semibold};`,
+            );
+          }
+          if (typography.font.weight.bold) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-weight-bold: ${typography.font.weight.bold};`,
+            );
+          }
         }
       }
     }
 
     if (cssVariableSetting.components) {
-      const components = cssVariableSetting.components;
-
-      if (components.breadcrumbs) {
-        const breadcrumbs = components.breadcrumbs;
-        if (breadcrumbs.breadcrumbDivider) {
-          rootStyles.push(
-            `--${cssVariablePrefix}breadcrumb-divider: ${breadcrumbs.breadcrumbDivider};`,
-          );
-        }
-      }
-
-      if (components.button) {
-        const button = components.button;
-        if (button.paddingX) {
-          rootStyles.push(
-            `--${cssVariablePrefix}button-padding-x: ${button.paddingX};`,
-          );
-        }
-        if (button.paddingY) {
-          rootStyles.push(
-            `--${cssVariablePrefix}button-padding-y: ${button.paddingY};`,
-          );
-        }
-      }
-
-      if (components.dialogue) {
-        const dialogue = components.dialogue;
+      const dialogue = cssVariableSetting.components.dialogue;
+      if (dialogue) {
         if (dialogue.avatarSizeDefault) {
           rootStyles.push(
             `--${cssVariablePrefix}dialogue-avatar-size-default: ${dialogue.avatarSizeDefault};`,
-          );
-        }
-        if (dialogue.avatarSizeSmall) {
-          rootStyles.push(
-            `--${cssVariablePrefix}dialogue-avatar-size-small: ${dialogue.avatarSizeSmall};`,
           );
         }
         if (dialogue.avatarSizeLarge) {
@@ -772,92 +744,9 @@ function getRootStyles<BaseComponentColorNameType extends string>(
             `--${cssVariablePrefix}dialogue-avatar-size-large: ${dialogue.avatarSizeLarge};`,
           );
         }
-        if (dialogue.avatarTopOffset) {
+        if (dialogue.avatarSizeDefault) {
           rootStyles.push(
-            `--${cssVariablePrefix}dialogue-avatar-top-offset: ${dialogue.avatarTopOffset};`,
-          );
-        }
-        if (dialogue.nameFontSize) {
-          if (typeof dialogue.nameFontSize.includes("rem")) {
-            rootStyles.push(
-              `--${cssVariablePrefix}dialogue-name-font-size: ${dialogue.nameFontSize};`,
-            );
-          } else {
-            rootStyles.push(
-              `--${cssVariablePrefix}dialogue-name-font-size: var(--${cssVariablePrefix}font-size-${dialogue.nameFontSize});`,
-            );
-          }
-        }
-        if (dialogue.namePaddingX) {
-          rootStyles.push(
-            `--${cssVariablePrefix}dialogue-name-padding-x: ${dialogue.namePaddingX};`,
-          );
-        }
-        if (dialogue.namePaddingY) {
-          rootStyles.push(
-            `--${cssVariablePrefix}dialogue-name-padding-y: ${dialogue.namePaddingY};`,
-          );
-        }
-        if (dialogue.messageArrowHeight) {
-          rootStyles.push(
-            `--${cssVariablePrefix}dialogue-messege-arrow-height: ${dialogue.messageArrowHeight};`,
-          );
-        }
-        if (dialogue.messageArrowWidth) {
-          rootStyles.push(
-            `--${cssVariablePrefix}dialogue-messege-arrow-width: ${dialogue.messageArrowWidth};`,
-          );
-        }
-        if (dialogue.messageInnerPaddingX) {
-          rootStyles.push(
-            `--${cssVariablePrefix}dialogue-message-inner-padding-x: ${dialogue.messageInnerPaddingX};`,
-          );
-        }
-        if (dialogue.messageInnerPaddingY) {
-          rootStyles.push(
-            `--${cssVariablePrefix}dialogue-message-inner-padding-y: ${dialogue.messageInnerPaddingY};`,
-          );
-        }
-      }
-
-      if (components.header) {
-        const header = components.header;
-        if (header.backdropFilter) {
-          rootStyles.push(
-            `--${cssVariablePrefix}header-backdrop-filter: ${header.backdropFilter};`,
-          );
-        }
-
-        if (header.zIndexIsSticky) {
-          if (header.zIndexIsSticky === "auto") {
-            rootStyles.push(
-              `--${cssVariablePrefix}header-z-index-is-sticky: "auto";`,
-            );
-          } else {
-            rootStyles.push(
-              `--${cssVariablePrefix}header-z-index-is-sticky: ${header.zIndexIsSticky};`,
-            );
-          }
-        }
-
-        if (header.zIndexIsFixed) {
-          if (header.zIndexIsFixed === "auto") {
-            rootStyles.push(
-              `--${cssVariablePrefix}header-z-index-is-fixed: "auto";`,
-            );
-          } else {
-            rootStyles.push(
-              `--${cssVariablePrefix}header-z-index-is-fixed: ${header.zIndexIsFixed};`,
-            );
-          }
-        }
-      }
-
-      if (components.heading) {
-        const heading = components.heading;
-        if (heading.fontFamily) {
-          rootStyles.push(
-            `--${cssVariablePrefix}font-family-heading: ${heading.fontFamily};`,
+            `--${cssVariablePrefix}dialogue-avatar-size-small: ${dialogue.avatarSizeSmall};`,
           );
         }
       }

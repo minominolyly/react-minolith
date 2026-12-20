@@ -5,4 +5,5 @@ export default interface BaseBreadcrumbsProps<
   BaseComponentColorNameType extends string,
 > extends BaseComponentProps<BaseComponentColorNameType> {
   colorName?: ColorName | SemanticColorName;
+  divider?: string;
 }

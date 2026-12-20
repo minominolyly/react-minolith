@@ -6,6 +6,7 @@ import { classNameUtility, emotionStyleUtility } from "../../utilities";
 import type BaseHeadingProps from "./BaseHeadingProps";
 import classNames from "./Heading.module.scss";
 import type HeadingProps from "./HeadingProps";
+import type { Interpolation, Theme } from "@emotion/react";
 
 export default function Heading<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
@@ -23,14 +24,15 @@ export default function Heading<
     className: className,
     css: _css,
     as: _as,
-    level: _level,
+    level: level,
+    fontFamily: fontFamily,
     ...assignedProps
   } = props;
 
-  const level = props.level;
   const assignedClassNames: string[] = [classNames[`heading-${props.level}`]];
 
-  const utilityClassNames = classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
+  const utilityClassNames =
+    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
   if (utilityClassNames) {
     assignedClassNames.push(...utilityClassNames);
   }
@@ -38,7 +40,18 @@ export default function Heading<
     assignedClassNames.push(props.className);
   }
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props);
+  const baseConfigCss: Interpolation<Theme> = {
+    ["--minolith-heading-font-family"]: fontFamily,
+  };
+
+  const optionalCss = {
+    ...baseConfigCss,
+  };
+
+  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
+    props,
+    optionalCss,
+  );
 
   if (props.as) {
     <props.as

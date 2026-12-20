@@ -27,6 +27,9 @@ export default function Header<
     colorName: colorName,
     isSticky: isSticky,
     isFixed: isFixed,
+    backdropFilter: backdropFilter,
+    zIndexIsFixed: zIndexIsFixed,
+    zIndexIsSticky: zIndexIsSticky,
     ...assignedProps
   } = props;
 
@@ -38,13 +41,20 @@ export default function Header<
     assignedClassNames.push(classNames[`is-fixed`]);
   }
 
-  const utilityClassNames = classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
+  const utilityClassNames =
+    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
   if (utilityClassNames) {
     assignedClassNames.push(...utilityClassNames);
   }
   if (props.className) {
     assignedClassNames.push(props.className);
   }
+
+  const baseConfigCss: Interpolation<Theme> = {
+    ["--minolith-header-backdrop-filter"]: backdropFilter,
+    ["--minolith-header-z-index-is-sticky"]: zIndexIsFixed,
+    ["--minolith-header-z-index-is-fixed"]: zIndexIsSticky,
+  };
 
   const colorNameCss: Interpolation<Theme> = props.colorName
     ? {
@@ -55,10 +65,14 @@ export default function Header<
     : undefined;
 
   const optionalCss = {
+    ...baseConfigCss,
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props, optionalCss);
+  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
+    props,
+    optionalCss,
+  );
 
   return props.as ? (
     <props.as

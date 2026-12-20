@@ -25,6 +25,7 @@ export default function Breadcrumbs<
     css: _css,
     as: _as,
     colorName: colorName,
+    divider: divider,
     ...assignedProps
   } = props;
 
@@ -40,6 +41,10 @@ export default function Breadcrumbs<
     assignedClassNames.push(props.className);
   }
 
+  const baseConfigCss: Interpolation<Theme> = {
+    ["--minolith-breadcrumb-divider:"]: props.divider ? props.divider : undefined,
+  };
+
   const colorNameCss: Interpolation<Theme> = props.colorName
     ? {
         ["--minolith-breadcrumb-color-fore"]: `var(--minolith-color-${props.colorName}-breadcrumb-fore)`,
@@ -50,6 +55,7 @@ export default function Breadcrumbs<
     : undefined;
 
   const optionalCss = {
+    ...baseConfigCss,
     ...colorNameCss,
   };
 

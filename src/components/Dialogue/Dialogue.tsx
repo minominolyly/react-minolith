@@ -30,6 +30,14 @@ export default function Dialogue<
     borderWidth: borderWidth,
     isRight: isRight,
     isAvatarCircle: isAvatarCircle,
+    avatarTopOffset: avatarTopOffset,
+    nameFontSize: nameFontSize,
+    namePaddingX: namePaddingX,
+    namePaddingY: namePaddingY,
+    messageArrowWidth: messageArrowWidth,
+    messageArrowHeight: messageArrowHeight,
+    messageInnerPaddingX: messageInnerPaddingX,
+    messageInnerPaddingY: messageInnerPaddingY,
     ...assignedProps
   } = props;
 
@@ -53,6 +61,30 @@ export default function Dialogue<
   if (props.className) {
     assignedClassNames.push(props.className);
   }
+
+  const baseConfigCss: Interpolation<Theme> = {
+    ["--minolith-dialogue-avatar-top-offset"]: props.avatarTopOffset
+      ? props.avatarTopOffset
+      : undefined,
+    ["--minolith-dialogue-name-font-size"]: props.nameFontSize
+      ? props.nameFontSize
+      : undefined,
+    ["--minolith-dialogue-name-padding-x"]: props.namePaddingX
+      ? props.namePaddingX
+      : undefined,
+    ["--minolith-dialogue-name-padding-y"]: props.namePaddingY
+      ? props.namePaddingY
+      : undefined,
+    ["--minolith-dialogue-message-arrow-width"]: props.messageArrowWidth
+      ? props.messageArrowWidth
+      : undefined,
+    ["--minolith-dialogue-message-inner-padding-x"]: props.messageInnerPaddingX
+      ? props.messageInnerPaddingX
+      : undefined,
+    ["--minolith-dialogue-message-inner-padding-y"]: props.messageInnerPaddingY
+      ? props.messageInnerPaddingY
+      : undefined,
+  };
 
   const colorNameCss: Interpolation<Theme> = props.colorName
     ? {
@@ -91,6 +123,7 @@ export default function Dialogue<
     : undefined;
 
   const optionalCss = {
+    ...baseConfigCss,
     ...colorNameCss,
     ...avatarSizeCss,
     ...borderStyleCss,
