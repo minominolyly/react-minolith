@@ -20,6 +20,7 @@ export default interface BaseComponentProps<ColorNameType extends string> {
   className?: string | undefined;
   css?: Interpolation<Theme> | undefined;
   as?: ElementType | undefined;
+  unstyled?: boolean | undefined;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;

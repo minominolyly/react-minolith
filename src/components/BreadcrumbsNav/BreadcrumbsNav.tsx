@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseBreadcrumbsNavProps from "./BaseBreadcrumbsNavProps";
 import classNames from "../Breadcrumbs/Breadcrumbs.module.scss";
 import type BreadcrumbsNavProps from "./BreadcrumbsNavProps";
@@ -23,35 +23,32 @@ export default function BreadcrumbsNav<
     className: className,
     css: _css,
     as: _as,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames: string[] = [classNames["breadcrumbs-nav"]];
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const css =
-    emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      undefined,
+    );
 
   return props.as ? (
     <props.as
       aria-label="breadcrumb"
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <nav
       aria-label="breadcrumb"
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

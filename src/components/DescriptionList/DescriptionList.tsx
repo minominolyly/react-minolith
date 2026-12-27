@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseDescriptionListProps from "./BaseDescriptionListProps";
 import classNames from "./DescriptionList.module.scss";
 import type DescriptionListProps from "./DescriptionListProps";
@@ -24,6 +24,7 @@ export default function DescriptionList<
     css: _css,
     as: _as,
     hasMarker: hasMarker,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -33,25 +34,21 @@ export default function DescriptionList<
     assignedClassNames.push(classNames["has-marker"]);
   }
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const css =
-    emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      undefined,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
-    <dl {...assignedProps} className={assignedClassNames.join(" ")} css={css} />
+    <dl {...assignedProps} className={assignedClassName} css={css} />
   );
 }

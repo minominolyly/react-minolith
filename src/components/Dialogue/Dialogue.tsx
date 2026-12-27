@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseDialogueProps from "./BaseDialogueProps";
 import classNames from "./Dialogue.module.scss";
 import type DialogueProps from "./DialogueProps";
@@ -38,6 +38,7 @@ export default function Dialogue<
     messageArrowHeight: messageArrowHeight,
     messageInnerPaddingX: messageInnerPaddingX,
     messageInnerPaddingY: messageInnerPaddingY,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -51,15 +52,6 @@ export default function Dialogue<
 
   if (props.isAvatarCircle) {
     assignedClassNames.push(classNames[`is-avatar-circle`]);
-  }
-
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
   }
 
   const baseConfigCss: Interpolation<Theme> = {
@@ -86,21 +78,21 @@ export default function Dialogue<
       : undefined,
   };
 
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-dialogue-color-fore"]: `var(--minolith-color-${props.colorName}-dialogue-fore, var(--minolith-color-${props.colorName}-fore))`,
-        ["--minolith-dialogue-color-back"]: `var(--minolith-color-${props.colorName}-dialogue-back, var(--minolith-color-${props.colorName}-back))`,
-        ["--minolith-dialogue-color-border"]: `var(--minolith-color-${props.colorName}-dialogue-border, var(--minolith-color-${props.colorName}-border))`,
-        ["--minolith-dialogue-selection-color-fore"]: `var(--minolith-color-${props.colorName}-dialogue-selection-fore, var(--minolith-color-${props.colorName}-selection-fore))`,
-        ["--minolith-dialogue-selection-color-back"]: `var(--minolith-color-${props.colorName}-dialogue-selection-back, var(--minolith-color-${props.colorName}-selection-back))`,
-        ["--minolith-dialogue-avatar-color-back"]: `var(--minolith-color-${props.colorName}-dialogue-avatar-back, var(--minolith-color-${props.colorName}-back))`,
-        ["--minolith-dialogue-avatar-color-border"]: `var(--minolith-color-${props.colorName}-dialogue-avatar-border, var(--minolith-color-${props.colorName}-border))`,
-        ["--minolith-dialogue-name-color-fore"]: `var(--minolith-color-${props.colorName}-dialogue-name-fore, var(--minolith-color-${props.colorName}-fore))`,
-        ["--minolith-dialogue-name-color-back"]: `var(--minolith-color-${props.colorName}-dialogue-name-back, var(--minolith-color-${props.colorName}-back))`,
-        ["--minolith-dialogue-name-color-border"]: `var(--minolith-color-${props.colorName}-dialogue-name-border, var(--minolith-color-${props.colorName}-border))`,
-        ["--minolith-dialogue-message-color-fore"]: `var(--minolith-color-${props.colorName}-dialogue-message-fore, var(--minolith-color-${props.colorName}-fore))`,
-        ["--minolith-dialogue-message-color-back"]: `var(--minolith-color-${props.colorName}-dialogue-message-back, var(--minolith-color-${props.colorName}-back))`,
-        ["--minolith-dialogue-message-color-border"]: `var(--minolith-color-${props.colorName}-dialogue-message-border, var(--minolith-color-${props.colorName}-border))`,
+        ["--minolith-dialogue-color-fore"]: `var(--minolith-color-${colorName}-dialogue-fore, var(--minolith-color-${colorName}-fore))`,
+        ["--minolith-dialogue-color-back"]: `var(--minolith-color-${colorName}-dialogue-back, var(--minolith-color-${colorName}-back))`,
+        ["--minolith-dialogue-color-border"]: `var(--minolith-color-${colorName}-dialogue-border, var(--minolith-color-${colorName}-border))`,
+        ["--minolith-dialogue-selection-color-fore"]: `var(--minolith-color-${colorName}-dialogue-selection-fore, var(--minolith-color-${colorName}-selection-fore))`,
+        ["--minolith-dialogue-selection-color-back"]: `var(--minolith-color-${colorName}-dialogue-selection-back, var(--minolith-color-${colorName}-selection-back))`,
+        ["--minolith-dialogue-avatar-color-back"]: `var(--minolith-color-${colorName}-dialogue-avatar-back, var(--minolith-color-${colorName}-back))`,
+        ["--minolith-dialogue-avatar-color-border"]: `var(--minolith-color-${colorName}-dialogue-avatar-border, var(--minolith-color-${colorName}-border))`,
+        ["--minolith-dialogue-name-color-fore"]: `var(--minolith-color-${colorName}-dialogue-name-fore, var(--minolith-color-${colorName}-fore))`,
+        ["--minolith-dialogue-name-color-back"]: `var(--minolith-color-${colorName}-dialogue-name-back, var(--minolith-color-${colorName}-back))`,
+        ["--minolith-dialogue-name-color-border"]: `var(--minolith-color-${colorName}-dialogue-name-border, var(--minolith-color-${colorName}-border))`,
+        ["--minolith-dialogue-message-color-fore"]: `var(--minolith-color-${colorName}-dialogue-message-fore, var(--minolith-color-${colorName}-fore))`,
+        ["--minolith-dialogue-message-color-back"]: `var(--minolith-color-${colorName}-dialogue-message-back, var(--minolith-color-${colorName}-back))`,
+        ["--minolith-dialogue-message-color-border"]: `var(--minolith-color-${colorName}-dialogue-message-border, var(--minolith-color-${colorName}-border))`,
       }
     : undefined;
 
@@ -130,21 +122,24 @@ export default function Dialogue<
     ...borderWidthCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

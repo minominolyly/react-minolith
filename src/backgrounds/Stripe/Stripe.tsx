@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseStripeProps from "./BaseStripeProps";
 import classNames from "./Stripe.module.scss";
 import type StripeProps from "./StripeProps";
@@ -26,23 +26,16 @@ export default function Stripe<
     as: _as,
     colorName: colorName,
     degree: degree,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames = [classNames["stripe"]];
 
-  const utilityClassNames = classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-stripe-color-line"]: `oklch(from var(--minolith-color-${props.colorName}-stripe-fore) l c h / 0.5)`,
-        ["--minolith-stripe-color-back"]: `var(--minolith-color-${props.colorName}-stripe-back)`,
+        ["--minolith-stripe-color-line"]: `oklch(from var(--minolith-color-${colorName}-stripe-fore) l c h / 0.5)`,
+        ["--minolith-stripe-color-back"]: `var(--minolith-color-${colorName}-stripe-back)`,
       }
     : undefined;
 
@@ -57,18 +50,24 @@ export default function Stripe<
     ...degreeCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props, optionalCss);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

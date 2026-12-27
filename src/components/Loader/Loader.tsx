@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseLoaderProps from "./BaseLoaderProps";
 import classNames from "./Loader.module.scss";
 import type LoaderProps from "./LoaderProps";
@@ -26,6 +26,7 @@ export default function Loader<
     as: _as,
     colorName: colorName,
     size: size,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -34,17 +35,9 @@ export default function Loader<
   if (props.size) {
     assignedClassNames.push(classNames[`is-${props.size}`]);
   }
-  const utilityClassNames = classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-loader-color-fore"]: `var(--minolith-color-${props.colorName}-loader-fore)`,
+        ["--minolith-loader-color-fore"]: `var(--minolith-color-${colorName}-loader-fore)`,
       }
     : undefined;
 
@@ -52,18 +45,24 @@ export default function Loader<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props, optionalCss);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

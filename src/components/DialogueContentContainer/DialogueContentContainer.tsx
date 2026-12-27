@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseDialogueContentContainerProps from "./BaseDialogueContentContainerProps";
 import classNames from "../Dialogue/Dialogue.module.scss";
 import type DialogueContentContainerProps from "./DialogueContentContainerProps";
@@ -24,6 +24,7 @@ export default function DialogueContentContainer<
     className: className,
     css: _css,
     as: _as,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -31,28 +32,24 @@ export default function DialogueContentContainer<
     classNames["dialogue-content-container"],
   ];
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const css =
-    emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      undefined,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

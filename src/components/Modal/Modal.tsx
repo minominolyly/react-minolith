@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseModalProps from "./BaseModalProps";
 import classNames from "./Modal.module.scss";
 import type ModalProps from "./ModalProps";
@@ -26,6 +26,7 @@ export default function Modal<
     as: _as,
     isActive: isActive,
     colorName: colorName,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -34,18 +35,9 @@ export default function Modal<
     assignedClassNames.push(classNames["is-active"]);
   }
 
-  const utilityClassNames = classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-modal-color-back"]: `var(--minolith-color-${props.colorName}-modal-back, var(--minolith-color-${props.colorName}-back))`,
+        ["--minolith-modal-color-back"]: `var(--minolith-color-${colorName}-modal-back, var(--minolith-color-${colorName}-back))`,
       }
     : undefined;
 
@@ -53,18 +45,24 @@ export default function Modal<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props, optionalCss);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <dialog
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

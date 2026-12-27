@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import classNames from "./Abbreviation.module.scss";
 import type AbbreviationProps from "./AbbreviationProps";
 import type BaseAbbreviationProps from "./BaseAbbreviationProps";
@@ -23,33 +23,30 @@ export default function Abbreviation<
     className: className,
     css: _css,
     as: _as,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames: string[] = [classNames["abbreviation"]];
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const css =
-    emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      undefined,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <abbr
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseColumnProps from "./BaseColumnProps";
 import classNames from "../Columns/Columns.module.scss";
 import type ColumnProps from "./ColumnProps";
@@ -36,6 +36,7 @@ export default function Column<
     sizeLarge: sizeLarge,
     sizeLargeOrMore: sizeLargeOrMore,
     sizeXLarge: sizeXLarge,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -78,22 +79,18 @@ export default function Column<
   props.sizeXLarge &&
     assignedClassNames.push(classNames[`is-xlarge-${props.sizeXLarge}`]);
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const css =
-    emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      undefined,
+    );
 
   return (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

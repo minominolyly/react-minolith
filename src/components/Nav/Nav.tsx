@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseNavProps from "./BaseNavProps";
 import classNames from "./Nav.module.scss";
 import type NavProps from "./NavProps";
@@ -25,35 +25,27 @@ export default function Nav<
     css: _css,
     as: _as,
     colorName: colorName,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames: string[] = [classNames["nav"]];
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-nav-color-fore"]: `var(--minolith-color-${props.colorName}-nav-fore, var(--minolith-color-${props.colorName}-fore))`,
-        ["--minolith-nav-color-back"]: `var(--minolith-color-${props.colorName}-nav-back, var(--minolith-color-${props.colorName}-back))`,
-        ["--minolith-nav-color-border"]: `var(--minolith-color-${props.colorName}-nav-border, var(--minolith-color-${props.colorName}-border))`,
-        ["--minolith-nav-menu-item-color-fore"]: `var(--minolith-color-${props.colorName}-nav-menu-item-fore, var(--minolith-color-${props.colorName}-fore))`,
-        ["--minolith-nav-menu-item-color-shadow"]: `var(--minolith-color-${props.colorName}-nav-menu-item-shadow, var(--minolith-color-${props.colorName}-shadow))`,
-        ["--minolith-nav-menu-item-color-focus-fore"]: `var(--minolith-color-${props.colorName}-nav-menu-item-focus-fore, var(--minolith-color-${props.colorName}-focus-fore))`,
-        ["--minolith-nav-menu-item-color-focus-shadow"]: `var(--minolith-color-${props.colorName}-nav-menu-item-focus-shadow, var(--minolith-color-${props.colorName}-focus-shadow))`,
-        ["--minolith-nav-menu-item-color-hover-fore"]: `var(--minolith-color-${props.colorName}-nav-menu-item-hover-fore, var(--minolith-color-${props.colorName}-hover-fore))`,
-        ["--minolith-nav-menu-item-color-hover-shadow"]: `var(--minolith-color-${props.colorName}-nav-menu-item-hover-shadow, var(--minolith-color-${props.colorName}-hover-shadow))`,
-        ["--minolith-nav-menu-item-color-active-fore"]: `var(--minolith-color-${props.colorName}-nav-menu-item-active-fore, var(--minolith-color-${props.colorName}-active-fore))`,
-        ["--minolith-nav-menu-item-color-active-shadow"]: `var(--minolith-color-${props.colorName}-nav-menu-item-active-shadow, var(--minolith-color-${props.colorName}-active-shadow))`,
-        ["--minolith-nav-menu-item-color-disabled-fore"]: `var(--minolith-color-${props.colorName}-nav-menu-item-disabled-fore, var(--minolith-color-${props.colorName}-disabled-fore))`,
-        ["--minolith-nav-menu-item-color-disabled-shadow"]: `var(--minolith-color-${props.colorName}-nav-menu-item-disabled-shadow, var(--minolith-color-${props.colorName}-disabled-shadow))`,
+        ["--minolith-nav-color-fore"]: `var(--minolith-color-${colorName}-nav-fore, var(--minolith-color-${colorName}-fore))`,
+        ["--minolith-nav-color-back"]: `var(--minolith-color-${colorName}-nav-back, var(--minolith-color-${colorName}-back))`,
+        ["--minolith-nav-color-border"]: `var(--minolith-color-${colorName}-nav-border, var(--minolith-color-${colorName}-border))`,
+        ["--minolith-nav-menu-item-color-fore"]: `var(--minolith-color-${colorName}-nav-menu-item-fore, var(--minolith-color-${colorName}-fore))`,
+        ["--minolith-nav-menu-item-color-shadow"]: `var(--minolith-color-${colorName}-nav-menu-item-shadow, var(--minolith-color-${colorName}-shadow))`,
+        ["--minolith-nav-menu-item-color-focus-fore"]: `var(--minolith-color-${colorName}-nav-menu-item-focus-fore, var(--minolith-color-${colorName}-focus-fore))`,
+        ["--minolith-nav-menu-item-color-focus-shadow"]: `var(--minolith-color-${colorName}-nav-menu-item-focus-shadow, var(--minolith-color-${colorName}-focus-shadow))`,
+        ["--minolith-nav-menu-item-color-hover-fore"]: `var(--minolith-color-${colorName}-nav-menu-item-hover-fore, var(--minolith-color-${colorName}-hover-fore))`,
+        ["--minolith-nav-menu-item-color-hover-shadow"]: `var(--minolith-color-${colorName}-nav-menu-item-hover-shadow, var(--minolith-color-${colorName}-hover-shadow))`,
+        ["--minolith-nav-menu-item-color-active-fore"]: `var(--minolith-color-${colorName}-nav-menu-item-active-fore, var(--minolith-color-${colorName}-active-fore))`,
+        ["--minolith-nav-menu-item-color-active-shadow"]: `var(--minolith-color-${colorName}-nav-menu-item-active-shadow, var(--minolith-color-${colorName}-active-shadow))`,
+        ["--minolith-nav-menu-item-color-disabled-fore"]: `var(--minolith-color-${colorName}-nav-menu-item-disabled-fore, var(--minolith-color-${colorName}-disabled-fore))`,
+        ["--minolith-nav-menu-item-color-disabled-shadow"]: `var(--minolith-color-${colorName}-nav-menu-item-disabled-shadow, var(--minolith-color-${colorName}-disabled-shadow))`,
       }
     : undefined;
 
@@ -61,21 +53,24 @@ export default function Nav<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <nav
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

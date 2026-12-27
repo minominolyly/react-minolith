@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseLabelProps from "./BaseLabelProps";
 import classNames from "./Label.module.scss";
 import type LabelProps from "./LabelProps";
@@ -25,24 +25,17 @@ export default function Label<
     css: _css,
     as: _as,
     colorName: colorName,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames: string[] = [classNames["label"]];
 
-  const utilityClassNames = classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-label-color-fore"]: `var(--minolith-color-${props.colorName}-label-fore)`,
-        ["--minolith-label-color-selection-fore"]: `var(--minolith-color-${props.colorName}-label-selection-fore)`,
-        ["--minolith-label-color-selection-back"]: `var(--minolith-color-${props.colorName}-label-selection-back)`,
+        ["--minolith-label-color-fore"]: `var(--minolith-color-${colorName}-label-fore)`,
+        ["--minolith-label-color-selection-fore"]: `var(--minolith-color-${colorName}-label-selection-fore)`,
+        ["--minolith-label-color-selection-back"]: `var(--minolith-color-${colorName}-label-selection-back)`,
       }
     : undefined;
 
@@ -50,18 +43,24 @@ export default function Label<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props, optionalCss);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <label
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

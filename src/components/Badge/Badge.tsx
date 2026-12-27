@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import classNames from "./Badge.module.scss";
 import type BadgeProps from "./BadgeProps";
 import type BaseBadgeProps from "./BaseBadgeProps";
@@ -27,6 +27,7 @@ export default function Badge<
     colorName: colorName,
     isSmall: isSmall,
     isClickable: isClickable,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -40,32 +41,23 @@ export default function Badge<
     assignedClassNames.push(classNames[`is-clickable`]);
   }
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-badge-color-fore"]: `var(--minolith-color-${props.colorName}-badge-fore)`,
-        ["--minolith-badge-color-back"]: `var(--minolith-color-${props.colorName}-badge-back)`,
-        ["--minolith-badge-color-border"]: `var(--minolith-color-${props.colorName}-badge-border)`,
-        ["--minolith-badge-color-focus-fore"]: `var(--minolith-color-${props.colorName}-badge-focus-fore)`,
-        ["--minolith-badge-color-focus-back"]: `var(--minolith-color-${props.colorName}-badge-focus-back)`,
-        ["--minolith-badge-color-focus-border"]: `var(--minolith-color-${props.colorName}-badge-focus-border)`,
-        ["--minolith-badge-color-hover-fore"]: `var(--minolith-color-${props.colorName}-badge-hover-fore)`,
-        ["--minolith-badge-color-hover-back"]: `var(--minolith-color-${props.colorName}-badge-hover-back)`,
-        ["--minolith-badge-color-hover-border"]: `var(--minolith-color-${props.colorName}-badge-hover-border)`,
-        ["--minolith-badge-color-active-fore"]: `var(--minolith-color-${props.colorName}-badge-active-fore)`,
-        ["--minolith-badge-color-active-back"]: `var(--minolith-color-${props.colorName}-badge-active-back)`,
-        ["--minolith-badge-color-active-border"]: `var(--minolith-color-${props.colorName}-badge-active-border)`,
-        ["--minolith-badge-color-disabled-fore"]: `var(--minolith-color-${props.colorName}-badge-disabled-fore)`,
-        ["--minolith-badge-color-disabled-back"]: `var(--minolith-color-${props.colorName}-badge-disabled-back)`,
-        ["--minolith-badge-color-disabled-border"]: `var(--minolith-color-${props.colorName}-badge-disabled-border)`,
+        ["--minolith-badge-color-fore"]: `var(--minolith-color-${colorName}-badge-fore)`,
+        ["--minolith-badge-color-back"]: `var(--minolith-color-${colorName}-badge-back)`,
+        ["--minolith-badge-color-border"]: `var(--minolith-color-${colorName}-badge-border)`,
+        ["--minolith-badge-color-focus-fore"]: `var(--minolith-color-${colorName}-badge-focus-fore)`,
+        ["--minolith-badge-color-focus-back"]: `var(--minolith-color-${colorName}-badge-focus-back)`,
+        ["--minolith-badge-color-focus-border"]: `var(--minolith-color-${colorName}-badge-focus-border)`,
+        ["--minolith-badge-color-hover-fore"]: `var(--minolith-color-${colorName}-badge-hover-fore)`,
+        ["--minolith-badge-color-hover-back"]: `var(--minolith-color-${colorName}-badge-hover-back)`,
+        ["--minolith-badge-color-hover-border"]: `var(--minolith-color-${colorName}-badge-hover-border)`,
+        ["--minolith-badge-color-active-fore"]: `var(--minolith-color-${colorName}-badge-active-fore)`,
+        ["--minolith-badge-color-active-back"]: `var(--minolith-color-${colorName}-badge-active-back)`,
+        ["--minolith-badge-color-active-border"]: `var(--minolith-color-${colorName}-badge-active-border)`,
+        ["--minolith-badge-color-disabled-fore"]: `var(--minolith-color-${colorName}-badge-disabled-fore)`,
+        ["--minolith-badge-color-disabled-back"]: `var(--minolith-color-${colorName}-badge-disabled-back)`,
+        ["--minolith-badge-color-disabled-border"]: `var(--minolith-color-${colorName}-badge-disabled-border)`,
       }
     : undefined;
 
@@ -73,21 +65,24 @@ export default function Badge<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <span
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

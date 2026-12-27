@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseHamburgerProps from "./BaseHamburgerProps";
 import classNames from "./Hamburger.module.scss";
 import type HamburgerProps from "./HamburgerProps";
@@ -28,6 +28,7 @@ export default function Hamburger<
     isActive: isActive,
     crownInner: crownInner,
     heelInner: heelInner,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -37,18 +38,10 @@ export default function Hamburger<
     assignedClassNames.push(classNames["is-active"]);
   }
 
-  const utilityClassNames = classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-hamburger-color-fore"]: `var(--minolith-color-${props.colorName}-hamburger-fore)`,
-        ["--minolith-hamburger-line-color-back"]: `var(--minolith-color-${props.colorName}-hamburger-line-back, var(--minolith-color-${props.colorName}-border))`,
+        ["--minolith-hamburger-color-fore"]: `var(--minolith-color-${colorName}-hamburger-fore)`,
+        ["--minolith-hamburger-line-color-back"]: `var(--minolith-color-${colorName}-hamburger-line-back, var(--minolith-color-${colorName}-border))`,
       }
     : undefined;
 
@@ -56,13 +49,19 @@ export default function Hamburger<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props, optionalCss);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
       role="button"
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     >
       <span className={classNames["crown"]}>{props.crownInner}</span>
@@ -75,7 +74,7 @@ export default function Hamburger<
     <button
       {...assignedProps}
       role="button"
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     >
       <span className={classNames["crown"]}>{props.crownInner}</span>

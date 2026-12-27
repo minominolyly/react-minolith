@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseNavAccordionProps from "./BaseNavAccordionProps";
 import classNames from "../Nav/Nav.module.scss";
 import type NavAccordionProps from "./NavAccordionProps";
@@ -34,6 +34,7 @@ export default function NavAccordion<
     isLarge: isLarge,
     isLargeOrMore: isLargeOrMore,
     isXLarge: isXLarge,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -83,28 +84,24 @@ export default function NavAccordion<
     assignedClassNames.push(classNames[`is-xlarge`]);
   }
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const css =
-    emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(props);
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      undefined,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

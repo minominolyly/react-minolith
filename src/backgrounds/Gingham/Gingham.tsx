@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseGinghamProps from "./BaseGinghamProps";
 import classNames from "./Gingham.module.scss";
 import type GinghamProps from "./GinghamProps";
@@ -26,15 +26,16 @@ export default function Gingham<
     as: _as,
     colorName: colorName,
     degree: degree,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames = [classNames["gingham"]];
 
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-gingham-color-line"]: `oklch(from var(--minolith-color-${props.colorName}-gingham-fore) l c h / 0.5)`,
-        ["--minolith-gingham-color-back"]: `var(--minolith-color-${props.colorName}-gingham-back)`,
+        ["--minolith-gingham-color-line"]: `oklch(from var(--minolith-color-${colorName}-gingham-fore) l c h / 0.5)`,
+        ["--minolith-gingham-color-back"]: `var(--minolith-color-${colorName}-gingham-back)`,
       }
     : undefined;
 
@@ -49,30 +50,24 @@ export default function Gingham<
     ...degreeCss,
   };
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

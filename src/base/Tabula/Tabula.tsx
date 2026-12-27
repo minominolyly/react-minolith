@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseTabulaProps from "./BaseTabulaProps";
 import classNames from "./Tabula.module.scss";
 import type TabulaProps from "./TabulaProps";
@@ -24,40 +24,35 @@ export default function Tabula<
     css: _css,
     as: _as,
     colorScheme: _colorScheme,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames = [classNames["tabula"]];
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
   const colorScheme = props.colorScheme
     ? {
         colorScheme: props.colorScheme,
       }
     : undefined;
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    colorScheme,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      colorScheme,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

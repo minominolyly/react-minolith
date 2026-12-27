@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility, emotionStyleUtility } from "../../utilities";
 import type BaseContainerProps from "./BaseContainerProps";
 import classNames from "./Container.module.scss";
 import type ContainerProps from "./ContainerProps";
@@ -25,6 +25,7 @@ export default function Container<
     as: _as,
     isFluid: isFluid,
     gutter: gutter,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -37,28 +38,22 @@ export default function Container<
 
   assignedClassNames.push(...propsClassNames);
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
   const gutterCss = emotionStyleUtility.getContainerGutterCss(props.gutter);
 
   const optionalCss = { ...gutterCss };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

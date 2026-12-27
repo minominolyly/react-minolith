@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseRhombusProps from "./BaseRhombusProps";
 import classNames from "./Rhombus.module.scss";
 import type RhombusProps from "./RhombusProps";
@@ -26,24 +26,16 @@ export default function Rhombus<
     as: _as,
     colorName: colorName,
     size: size,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames = [classNames["rhombus"]];
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-rhombus-color-line"]: `oklch(from var(--minolith-color-${props.colorName}-rhombus-fore) l c h / 0.5)`,
-        ["--minolith-rhombus-color-back"]: `var(--minolith-color-${props.colorName}-rhombus-back)`,
+        ["--minolith-rhombus-color-line"]: `oklch(from var(--minolith-color-${colorName}-rhombus-fore) l c h / 0.5)`,
+        ["--minolith-rhombus-color-back"]: `var(--minolith-color-${colorName}-rhombus-back)`,
       }
     : undefined;
 
@@ -66,21 +58,24 @@ export default function Rhombus<
     ...rhombusSizeCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

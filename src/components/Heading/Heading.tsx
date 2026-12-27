@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseHeadingProps from "./BaseHeadingProps";
 import classNames from "./Heading.module.scss";
 import type HeadingProps from "./HeadingProps";
@@ -26,19 +26,11 @@ export default function Heading<
     as: _as,
     level: level,
     fontFamily: fontFamily,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames: string[] = [classNames[`heading-${props.level}`]];
-
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
 
   const baseConfigCss: Interpolation<Theme> = {
     ["--minolith-heading-font-family"]: fontFamily,
@@ -48,15 +40,18 @@ export default function Heading<
     ...baseConfigCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   if (props.as) {
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />;
   }
@@ -67,7 +62,7 @@ export default function Heading<
         return (
           <h1
             {...assignedProps}
-            className={assignedClassNames.join(" ")}
+            className={assignedClassName}
             css={css}
           />
         );
@@ -75,7 +70,7 @@ export default function Heading<
         return (
           <h2
             {...assignedProps}
-            className={assignedClassNames.join(" ")}
+            className={assignedClassName}
             css={css}
           />
         );
@@ -83,7 +78,7 @@ export default function Heading<
         return (
           <h3
             {...assignedProps}
-            className={assignedClassNames.join(" ")}
+            className={assignedClassName}
             css={css}
           />
         );
@@ -91,7 +86,7 @@ export default function Heading<
         return (
           <h4
             {...assignedProps}
-            className={assignedClassNames.join(" ")}
+            className={assignedClassName}
             css={css}
           />
         );
@@ -99,7 +94,7 @@ export default function Heading<
         return (
           <h5
             {...assignedProps}
-            className={assignedClassNames.join(" ")}
+            className={assignedClassName}
             css={css}
           />
         );
@@ -107,7 +102,7 @@ export default function Heading<
         return (
           <h6
             {...assignedProps}
-            className={assignedClassNames.join(" ")}
+            className={assignedClassName}
             css={css}
           />
         );
@@ -115,6 +110,6 @@ export default function Heading<
   }
 
   return (
-    <h1 {...assignedProps} className={assignedClassNames.join(" ")} css={css} />
+    <h1 {...assignedProps} className={assignedClassName} css={css} />
   );
 }

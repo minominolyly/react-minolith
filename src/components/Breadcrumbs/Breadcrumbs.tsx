@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseBreadcrumbsProps from "./BaseBreadcrumbsProps";
 import classNames from "./Breadcrumbs.module.scss";
 import type BreadcrumbsProps from "./BreadcrumbsProps";
@@ -26,31 +26,22 @@ export default function Breadcrumbs<
     as: _as,
     colorName: colorName,
     divider: divider,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames: string[] = [classNames["breadcrumbs"]];
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
   const baseConfigCss: Interpolation<Theme> = {
     ["--minolith-breadcrumb-divider:"]: props.divider ? props.divider : undefined,
   };
 
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-breadcrumb-color-fore"]: `var(--minolith-color-${props.colorName}-breadcrumb-fore)`,
-        ["--minolith-breadcrumb-color-selection-fore"]: `var(--minolith-color-${props.colorName}-breadcrumb-selection-fore)`,
-        ["--minolith-breadcrumb-color-selection-back"]: `var(--minolith-color-${props.colorName}-breadcrumb-selection-back)`,
-        ["--minolith-breadcrumb-divider-color-fore"]: `var(--minolith-color-${props.colorName}-breadcrumb-divider-fore)`,
+        ["--minolith-breadcrumb-color-fore"]: `var(--minolith-color-${colorName}-breadcrumb-fore)`,
+        ["--minolith-breadcrumb-color-selection-fore"]: `var(--minolith-color-${colorName}-breadcrumb-selection-fore)`,
+        ["--minolith-breadcrumb-color-selection-back"]: `var(--minolith-color-${colorName}-breadcrumb-selection-back)`,
+        ["--minolith-breadcrumb-divider-color-fore"]: `var(--minolith-color-${colorName}-breadcrumb-divider-fore)`,
       }
     : undefined;
 
@@ -59,18 +50,21 @@ export default function Breadcrumbs<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
-    <ul {...assignedProps} className={assignedClassNames.join(" ")} css={css} />
+    <ul {...assignedProps} className={assignedClassName} css={css} />
   );
 }

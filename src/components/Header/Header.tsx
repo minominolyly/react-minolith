@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseHeaderProps from "./BaseHeaderProps";
 import classNames from "./Header.module.scss";
 import type HeaderProps from "./HeaderProps";
@@ -30,6 +30,7 @@ export default function Header<
     backdropFilter: backdropFilter,
     zIndexIsFixed: zIndexIsFixed,
     zIndexIsSticky: zIndexIsSticky,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -41,26 +42,17 @@ export default function Header<
     assignedClassNames.push(classNames[`is-fixed`]);
   }
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
   const baseConfigCss: Interpolation<Theme> = {
     ["--minolith-header-backdrop-filter"]: backdropFilter,
     ["--minolith-header-z-index-is-sticky"]: zIndexIsFixed,
     ["--minolith-header-z-index-is-fixed"]: zIndexIsSticky,
   };
 
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-header-color-fore"]: `var(--minolith-color-${props.colorName}-header-fore, var(--minolith-color-${props.colorName}-fore))`,
-        ["--minolith-header-color-back"]: `var(--minolith-color-${props.colorName}-header-back, var(--minolith-color-${props.colorName}-back))`,
-        ["--minolith-header-color-shadow"]: `var(--minolith-color-${props.colorName}-header-shadow, var(--minolith-color-${props.colorName}-shadow))`,
+        ["--minolith-header-color-fore"]: `var(--minolith-color-${colorName}-header-fore, var(--minolith-color-${colorName}-fore))`,
+        ["--minolith-header-color-back"]: `var(--minolith-color-${colorName}-header-back, var(--minolith-color-${colorName}-back))`,
+        ["--minolith-header-color-shadow"]: `var(--minolith-color-${colorName}-header-shadow, var(--minolith-color-${colorName}-shadow))`,
       }
     : undefined;
 
@@ -69,21 +61,24 @@ export default function Header<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <header
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

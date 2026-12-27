@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseBlockquoteProps from "./BaseBlockquoteProps";
 import classNames from "./Blockquote.module.scss";
 import type BlockquoteProps from "./BlockquoteProps";
@@ -27,6 +27,7 @@ export default function Blockquote<
     colorName: colorName,
     isItalic: isItalic,
     hasQuote: hasQuote,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -52,21 +53,11 @@ export default function Blockquote<
     }
   }
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-blockquote-color-fore"]: `var(--minolith-color-${props.colorName}-blockquote-fore)`,
-        ["--minolith-blockquote-color-back"]: `var(--minolith-color-${props.colorName}-blockquote-back)`,
-        ["--minolith-blockquote-color-border"]: `var(--minolith-color-${props.colorName}-blockquote-border)`,
+        ["--minolith-blockquote-color-fore"]: `var(--minolith-color-${colorName}-blockquote-fore)`,
+        ["--minolith-blockquote-color-back"]: `var(--minolith-color-${colorName}-blockquote-back)`,
+        ["--minolith-blockquote-color-border"]: `var(--minolith-color-${colorName}-blockquote-border)`,
       }
     : undefined;
 
@@ -74,21 +65,24 @@ export default function Blockquote<
     ...colorNameCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <blockquote
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

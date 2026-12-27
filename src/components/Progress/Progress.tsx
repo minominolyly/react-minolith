@@ -3,7 +3,7 @@
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import { baseComponentUtility } from "../../utilities";
 import type BaseProgressProps from "./BaseProgressProps";
 import classNames from "./Progress.module.scss";
 import type ProgressProps from "./ProgressProps";
@@ -25,25 +25,17 @@ export default function Progress<
     css: _css,
     as: _as,
     colorName: colorName,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
   const assignedClassNames = [classNames["progress"]];
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
-  const colorNameCss: Interpolation<Theme> = props.colorName
+  const colorNameCss: Interpolation<Theme> = colorName
     ? {
-        ["--minolith-progress-color-fore"]: `var(--minolith-color-${props.colorName}-progress-fore, var(--minolith-color-${props.colorName}-fore))`,
-        ["--minolith-progress-color-back"]: `var(--minolith-color-${props.colorName}-progress-back, var(--minolith-color-${props.colorName}-back))`,
-        ["--minolith-progress-color-border"]: `var(--minolith-color-${props.colorName}-progress-border, var(--minolith-color-${props.colorName}-border))`,
+        ["--minolith-progress-color-fore"]: `var(--minolith-color-${colorName}-progress-fore, var(--minolith-color-${colorName}-fore))`,
+        ["--minolith-progress-color-back"]: `var(--minolith-color-${colorName}-progress-back, var(--minolith-color-${colorName}-back))`,
+        ["--minolith-progress-color-border"]: `var(--minolith-color-${colorName}-progress-border, var(--minolith-color-${colorName}-border))`,
       }
     : undefined;
 
@@ -56,21 +48,24 @@ export default function Progress<
     ...percentageCss,
   };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return props.as ? (
     <props.as
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   ) : (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );

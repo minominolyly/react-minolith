@@ -2,7 +2,11 @@
 
 import type { ReactElement } from "react";
 import type { ColorName } from "../../types";
-import { classNameUtility, emotionStyleUtility } from "../../utilities";
+import {
+  baseComponentUtility,
+  classNameUtility,
+  emotionStyleUtility,
+} from "../../utilities";
 import type BaseColumnsProps from "./BaseColumnsProps";
 import classNames from "./Columns.module.scss";
 import type ColumnsProps from "./ColumnsProps";
@@ -25,6 +29,7 @@ export default function Columns<
     as: _as,
     flexDirection: flexDirection,
     gutter: gutter,
+    unstyled: _unstyled,
     ...assignedProps
   } = props;
 
@@ -173,29 +178,23 @@ export default function Columns<
 
   assignedClassNames.push(...propsClassNames);
 
-  const utilityClassNames =
-    classNameUtility.getUtilityClassNames<BaseComponentColorNameType>(props);
-  if (utilityClassNames) {
-    assignedClassNames.push(...utilityClassNames);
-  }
-  if (props.className) {
-    assignedClassNames.push(props.className);
-  }
-
   const flexDirectionCss = emotionStyleUtility.getColumnsFlexDirectionCss(
     props.flexDirection,
   );
   const optionalCss = { ...flexDirectionCss };
 
-  const css = emotionStyleUtility.getEmotionCss<BaseComponentColorNameType>(
-    props,
-    optionalCss,
-  );
+  const { className: assignedClassName, css } =
+    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+      props,
+      assignedClassNames,
+      classNames,
+      optionalCss,
+    );
 
   return (
     <div
       {...assignedProps}
-      className={assignedClassNames.join(" ")}
+      className={assignedClassName}
       css={css}
     />
   );
