@@ -1166,7 +1166,7 @@ function getEmotionCss<
     textTransform: props.fore ? props.fore.textTransform : undefined,
     borderCollapse:
       props.border && props.border.collapse
-        ? props.border.collapse === "collapted"
+        ? props.border.collapse === "collapsed"
           ? "collapse"
           : "separate"
         : undefined,
