@@ -14,3 +14,4 @@ export type { default as MinolithCssVariables } from "./MinolithCssVariables";
 export type { default as MiscellaneousCssVariables } from "./MiscellaneousCssVariables";
 export type { default as Oklch } from "./Oklch";
 export type { default as TypographyCssVariables } from "./TypographyCssVariables";
+export * from "./BaseComponentProps"

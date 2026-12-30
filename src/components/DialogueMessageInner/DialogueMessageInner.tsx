@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseDialogueMessageInnerProps from "./BaseDialogueMessageInnerProps";
 import classNames from "../Dialogue/Dialogue.module.scss";
@@ -9,8 +9,14 @@ import type DialogueMessageInnerProps from "./DialogueMessageInnerProps";
 
 export default function DialogueMessageInner<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseDialogueMessageInnerProps<BaseComponentColorNameType> =
-    DialogueMessageInnerProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseDialogueMessageInnerProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = DialogueMessageInnerProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function DialogueMessageInner<
   const assignedClassNames: string[] = [classNames["dialogue-message-inner"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

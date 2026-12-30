@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "./Badge.module.scss";
 import type BadgeProps from "./BadgeProps";
@@ -10,8 +10,14 @@ import type BaseBadgeProps from "./BaseBadgeProps";
 
 export default function Badge<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseBadgeProps<BaseComponentColorNameType> =
-    BadgeProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseBadgeProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = BadgeProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -66,7 +72,10 @@ export default function Badge<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

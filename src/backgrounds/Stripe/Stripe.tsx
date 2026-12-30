@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseStripeProps from "./BaseStripeProps";
 import classNames from "./Stripe.module.scss";
@@ -10,8 +10,14 @@ import type StripeProps from "./StripeProps";
 
 export default function Stripe<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseStripeProps<BaseComponentColorNameType> =
-    StripeProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseStripeProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = StripeProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -51,7 +57,10 @@ export default function Stripe<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

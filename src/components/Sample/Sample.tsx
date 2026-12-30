@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseSampleProps from "./BaseSampleProps";
 import classNames from "./Sample.module.scss";
@@ -9,8 +9,14 @@ import type SampleProps from "./SampleProps";
 
 export default function Sample<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseSampleProps<BaseComponentColorNameType> =
-    SampleProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseSampleProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = SampleProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function Sample<
   const assignedClassNames: string[] = [classNames["element"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "./Canvas.module.scss";
 import type CanvasProps from "./CanvasProps";
@@ -9,8 +9,14 @@ import type BaseCanvasProps from "./BaseCanvasProps";
 
 export default function Canvas<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseCanvasProps<BaseComponentColorNameType> =
-    CanvasProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseCanvasProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = CanvasProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function Canvas<
   const assignedClassNames: string[] = [classNames["element"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

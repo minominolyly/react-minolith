@@ -1,5 +1,7 @@
 import type { BaseComponentProps } from "../../models";
+import type { FontFamily } from "../../types";
 
 export default interface BaseDialogueAvatarContainerProps<
-  BaseComponentColorNameType extends string
-> extends BaseComponentProps<BaseComponentColorNameType> {}
+  BaseComponentColorNameType extends string,
+  BaseComponentFontFamilyType extends string = FontFamily,
+> extends BaseComponentProps<BaseComponentColorNameType, BaseComponentFontFamilyType> {}

@@ -1,9 +1,10 @@
 import type { BaseComponentProps } from "../../models";
-import type { ResponsiveGutter } from "../../types";
+import type { FontFamily, ResponsiveGutter } from "../../types";
 
 export default interface BaseContainerProps<
   BaseComponentColorNameType extends string,
-> extends BaseComponentProps<BaseComponentColorNameType> {
+  BaseComponentFontFamilyType extends string = FontFamily,
+> extends BaseComponentProps<BaseComponentColorNameType, BaseComponentFontFamilyType> {
   isFluid?: boolean;
   gutter?: ResponsiveGutter;
 }

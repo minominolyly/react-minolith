@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseGinghamProps from "./BaseGinghamProps";
 import classNames from "./Gingham.module.scss";
@@ -10,8 +10,14 @@ import type GinghamProps from "./GinghamProps";
 
 export default function Gingham<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseGinghamProps<BaseComponentColorNameType> =
-    GinghamProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseGinghamProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = GinghamProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -51,7 +57,10 @@ export default function Gingham<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "../Accordion/Accordion.module.scss";
 import type AccordionSummaryProps from "./AccordionSummaryProps";
@@ -9,8 +9,14 @@ import type BaseAccordionSummaryProps from "./BaseAccordionSummaryProps";
 
 export default function AccordionSummary<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseAccordionSummaryProps<BaseComponentColorNameType> =
-    AccordionSummaryProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseAccordionSummaryProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = AccordionSummaryProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function AccordionSummary<
   const assignedClassNames = [classNames["accordion-summary"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

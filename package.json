@@ -41,7 +41,7 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/types/react-minolith.d.ts",
+      "types": "./dist/react-minolith.d.ts",
       "import": "./dist/react-minolith.js"
     },
     "./backgrounds": {
@@ -91,6 +91,10 @@
     "./models/*": {
       "types": "./dist/models/*.d.ts",
       "import": "./dist/models/*.js"
+    },
+    "./models/BaseComponentProps": {
+      "types": "./dist/models/BaseComponentProps/index.d.ts",
+      "import": "./dist/models/BaseComponentProps/index.js"
     },
     "./contexts/*": {
       "types": "./dist/contexts/*.d.ts",
@@ -256,6 +260,10 @@
       "types": "./dist/components/Input/index.d.ts",
       "import": "./dist/components/Input/index.js"
     },
+    "./components/Insert": {
+      "types": "./dist/components/Insert/index.d.ts",
+      "import": "./dist/components/Insert/index.js"
+    },
     "./components/Label": {
       "types": "./dist/components/Label/index.d.ts",
       "import": "./dist/components/Label/index.js"
@@ -415,6 +423,10 @@
     "./utilities": {
       "types": "./dist/utilities/index.d.ts",
       "import": "./dist/utilities/index.js"
+    },
+    "./utilities/baseComponentUtility": {
+      "types": "./dist/utilities/baseComponentUtility/index.d.ts",
+      "import": "./dist/utilities/baseComponentUtility/index.js"
     },
     "./utilities/classNameUtility": {
       "types": "./dist/utilities/classNameUtility/index.d.ts",

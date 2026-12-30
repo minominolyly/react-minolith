@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseNavProps from "./BaseNavProps";
 import classNames from "./Nav.module.scss";
@@ -10,8 +10,14 @@ import type NavProps from "./NavProps";
 
 export default function Nav<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseNavProps<BaseComponentColorNameType> =
-    NavProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseNavProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = NavProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -54,7 +60,10 @@ export default function Nav<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

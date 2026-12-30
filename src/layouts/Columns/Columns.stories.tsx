@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import Minolith from "../../base/Minolith";
 import Div from "../../components/Div";
-import type BorderProps from "../../models/BorderProps";
+import type BorderProps from "../../models/BaseComponentProps/BorderProps";
 import Column from "../Column";
 import Columns from "./Columns";
 import type { ColorName } from "../../types";

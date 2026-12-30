@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import {
   baseComponentUtility,
   classNameUtility,
@@ -13,8 +13,14 @@ import type ColumnsProps from "./ColumnsProps";
 
 export default function Columns<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseColumnsProps<BaseComponentColorNameType> =
-    ColumnsProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseColumnsProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = ColumnsProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -184,7 +190,10 @@ export default function Columns<
   const optionalCss = { ...flexDirectionCss };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

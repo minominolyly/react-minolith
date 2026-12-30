@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "./Figure.module.scss";
 import type FigureProps from "./FigureProps";
@@ -10,8 +10,14 @@ import type BaseFigureProps from "./BaseFigureProps";
 
 export default function Figure<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseFigureProps<BaseComponentColorNameType> =
-    FigureProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseFigureProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = FigureProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -56,7 +62,10 @@ export default function Figure<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseCardBodyProps from "./BaseCardBodyProps";
 import classNames from "../Card/Card.module.scss";
@@ -9,8 +9,14 @@ import type CardBodyProps from "./CardBodyProps";
 
 export default function CardBody<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseCardBodyProps<BaseComponentColorNameType> =
-    CardBodyProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseCardBodyProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = CardBodyProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function CardBody<
   const assignedClassNames = [classNames["card-body"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

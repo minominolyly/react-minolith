@@ -829,8 +829,11 @@ function getContainerGutterCss(
   return getResponsiveGutterCSSObject("container", responsiveGutter);
 }
 
-function getEmotionCss<ColorNameType extends string>(
-  props: BaseComponentProps<ColorNameType>,
+function getEmotionCss<
+  ColorNameType extends string,
+  FontFamilyType extends string = string,
+>(
+  props: BaseComponentProps<ColorNameType, FontFamilyType>,
   optionalCss?: Interpolation<Theme>,
 ): Interpolation<Theme> {
   const keys = Object.keys(props);
@@ -871,11 +874,17 @@ function getEmotionCss<ColorNameType extends string>(
   const fontSize =
     props.fore && props.fore.fontSize
       ? `var(--${cssVariablePrefix}font-size-${props.fore.fontSize})`
-      : undefined;
+      : props.fore?.font?.size
+        ? `var(--${cssVariablePrefix}font-size-${props.fore.font.size})`
+        : undefined;
+
   const fontWeight =
     props.fore && props.fore.fontWeight
       ? `var(--${cssVariablePrefix}font-weight-${props.fore.fontWeight})`
-      : undefined;
+      : props.fore?.font?.weight
+        ? `var(--${cssVariablePrefix}font-weight-${props.fore.font.weight})`
+        : undefined;
+
   //#endregion fore
 
   //#region back
@@ -1146,7 +1155,14 @@ function getEmotionCss<ColorNameType extends string>(
   const defaultCssProps: CSSInterpolation = {
     fontSize: fontSize,
     fontWeight: fontWeight,
-    fontStyle: props.fore ? props.fore.fontStyle : undefined,
+    fontStyle: props.fore?.fontStyle
+      ? props.fore?.fontStyle
+      : props.fore?.font?.style
+        ? props.fore?.font?.style
+        : undefined,
+    fontFamily: props.fore?.font?.family
+        ? props.fore?.font?.family
+        : undefined,
     textTransform: props.fore ? props.fore.textTransform : undefined,
     borderCollapse:
       props.border && props.border.collapse

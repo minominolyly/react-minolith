@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseRubyWordProps from "./BaseRubyWordProps";
 import type RubyWordProps from "./RubyWordProps";
@@ -11,8 +11,14 @@ import Ruby from "../Ruby";
 
 export default function RubyWord<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseRubyWordProps<BaseComponentColorNameType> =
-    RubyWordProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseRubyWordProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = RubyWordProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -31,7 +37,10 @@ export default function RubyWord<
   const assignedClassNames: string[] = [];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       undefined,

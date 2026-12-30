@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "../DescriptionList/DescriptionList.module.scss";
 import type DescriptionDetailsProps from "./DescriptionDetailsProps";
@@ -9,8 +9,14 @@ import type BaseDescriptionDetailsProps from "./BaseDescriptionDetailsProps";
 
 export default function DescriptionDetails<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseDescriptionDetailsProps<BaseComponentColorNameType> =
-    DescriptionDetailsProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseDescriptionDetailsProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = DescriptionDetailsProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function DescriptionDetails<
   const assignedClassNames = [classNames["description-details"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

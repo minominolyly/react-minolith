@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseSpanProps from "./BaseSpanProps";
 import classNames from "./Span.module.scss";
@@ -9,8 +9,11 @@ import type SpanProps from "./SpanProps";
 
 export default function Span<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseSpanProps<BaseComponentColorNameType> =
-    SpanProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseSpanProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = SpanProps<BaseComponentColorNameType, BaseComponentFontFamilyType>,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,24 +33,14 @@ export default function Span<
   const assignedClassNames: string[] = [classNames["span"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
-      props,
-      assignedClassNames,
-      classNames,
-      undefined,
-    );
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(props, assignedClassNames, classNames, undefined);
 
   return props.as ? (
-    <props.as
-      {...assignedProps}
-      className={assignedClassName}
-      css={css}
-    />
+    <props.as {...assignedProps} className={assignedClassName} css={css} />
   ) : (
-    <span
-      {...assignedProps}
-      className={assignedClassName}
-      css={css}
-    />
+    <span {...assignedProps} className={assignedClassName} css={css} />
   );
 }

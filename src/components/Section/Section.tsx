@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseSectionProps from "./BaseSectionProps";
 import classNames from "./Section.module.scss";
@@ -9,8 +9,14 @@ import type SectionProps from "./SectionProps";
 
 export default function Section<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseSectionProps<BaseComponentColorNameType> =
-    SectionProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseSectionProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = SectionProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function Section<
   const assignedClassNames: string[] = [classNames["element"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

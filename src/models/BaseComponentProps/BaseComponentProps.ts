@@ -7,9 +7,13 @@ import type HighlighterProps from "./HighlighterProps";
 import type PositioningProps from "./PositioningProps";
 import type SizingProps from "./SizingProps";
 import type SpacingProps from "./SpacingProps";
+import type { FontFamily } from "../../types";
 
-export default interface BaseComponentProps<ColorNameType extends string> {
-  fore?: ForeProps<ColorNameType> | undefined;
+export default interface BaseComponentProps<
+  ColorNameType extends string,
+  FontFamilyType extends string = FontFamily,
+> {
+  fore?: ForeProps<ColorNameType, FontFamilyType> | undefined;
   back?: BackProps<ColorNameType> | undefined;
   highlighter?: HighlighterProps<ColorNameType> | undefined;
   border?: BorderProps<ColorNameType> | undefined;

@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseProgressProps from "./BaseProgressProps";
 import classNames from "./Progress.module.scss";
@@ -10,8 +10,14 @@ import type ProgressProps from "./ProgressProps";
 
 export default function Progress<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseProgressProps<BaseComponentColorNameType> =
-    ProgressProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseProgressProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = ProgressProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -49,7 +55,10 @@ export default function Progress<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

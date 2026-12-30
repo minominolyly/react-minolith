@@ -1,9 +1,10 @@
 import type { BaseComponentProps } from "../../models";
-import type { ResponsiveFlexDirection, ResponsiveGutter } from "../../types";
+import type { FontFamily, ResponsiveFlexDirection, ResponsiveGutter } from "../../types";
 
 export default interface BaseColumnsProps<
   BaseComponentColorNameType extends string,
-> extends BaseComponentProps<BaseComponentColorNameType> {
+  BaseComponentFontFamilyType extends string = FontFamily,
+> extends BaseComponentProps<BaseComponentColorNameType, BaseComponentFontFamilyType> {
   flexDirection?: ResponsiveFlexDirection;
   gutter?: ResponsiveGutter;
 }

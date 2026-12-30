@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseBreadcrumbsNavProps from "./BaseBreadcrumbsNavProps";
 import classNames from "../Breadcrumbs/Breadcrumbs.module.scss";
@@ -9,8 +9,14 @@ import type BreadcrumbsNavProps from "./BreadcrumbsNavProps";
 
 export default function BreadcrumbsNav<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseBreadcrumbsNavProps<BaseComponentColorNameType> =
-    BreadcrumbsNavProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseBreadcrumbsNavProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = BreadcrumbsNavProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function BreadcrumbsNav<
   const assignedClassNames: string[] = [classNames["breadcrumbs-nav"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

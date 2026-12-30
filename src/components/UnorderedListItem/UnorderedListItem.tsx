@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseUnorderedListItemProps from "./BaseUnorderedListItemProps";
 import classNames from "../UnorderedList/UnorderedList.module.scss";
@@ -9,8 +9,14 @@ import type UnorderedListItemProps from "./UnorderedListItemProps";
 
 export default function UnorderedListItem<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseUnorderedListItemProps<BaseComponentColorNameType> =
-    UnorderedListItemProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseUnorderedListItemProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = UnorderedListItemProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function UnorderedListItem<
   const assignedClassNames: string[] = [classNames["unordered-list-item"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

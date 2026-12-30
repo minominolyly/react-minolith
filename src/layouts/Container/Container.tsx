@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility, emotionStyleUtility } from "../../utilities";
 import type BaseContainerProps from "./BaseContainerProps";
 import classNames from "./Container.module.scss";
@@ -9,8 +9,14 @@ import type ContainerProps from "./ContainerProps";
 
 export default function Container<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseContainerProps<BaseComponentColorNameType> =
-    ContainerProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseContainerProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = ContainerProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -43,7 +49,10 @@ export default function Container<
   const optionalCss = { ...gutterCss };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

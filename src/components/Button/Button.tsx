@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseButtonProps from "./BaseButtonProps";
 import classNames from "./Button.module.scss";
@@ -10,8 +10,14 @@ import type ButtonProps from "./ButtonProps";
 
 export default function Button<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseButtonProps<BaseComponentColorNameType> =
-    ButtonProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseButtonProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = ButtonProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -56,7 +62,10 @@ export default function Button<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

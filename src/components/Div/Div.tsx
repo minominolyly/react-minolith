@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "./Div.module.scss";
 import type DivProps from "./DivProps";
@@ -9,8 +9,14 @@ import type BaseDivProps from "./DivProps";
 
 export default function Div<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseDivProps<BaseComponentColorNameType> =
-    DivProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseDivProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = DivProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function Div<
   const assignedClassNames: string[] = [classNames["div"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseBreadcrumbsProps from "./BaseBreadcrumbsProps";
 import classNames from "./Breadcrumbs.module.scss";
@@ -10,8 +10,14 @@ import type BreadcrumbsProps from "./BreadcrumbsProps";
 
 export default function Breadcrumbs<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseBreadcrumbsProps<BaseComponentColorNameType> =
-    BreadcrumbsProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseBreadcrumbsProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = BreadcrumbsProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -51,7 +57,10 @@ export default function Breadcrumbs<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -5,7 +5,7 @@ import type {
   BorderStyle,
   BorderWidth,
   ColorProps,
-} from "../types";
+} from "../../types";
 
 export default interface BorderProps<ColorNameType extends string> {
   color?: ColorProps<ColorNameType>;

@@ -76,8 +76,11 @@ function getGutterClassNames(
   return gutterClassNames;
 }
 
-function getUtilityClassNames<ColorNameType extends string>(
-  props: BaseComponentProps<ColorNameType>,
+function getUtilityClassNames<
+  ColorNameType extends string,
+  FontFamilyType extends string = string,
+>(
+  props: BaseComponentProps<ColorNameType, FontFamilyType>,
 ): string[] {
   const assignedClassNames: string[] = [];
 

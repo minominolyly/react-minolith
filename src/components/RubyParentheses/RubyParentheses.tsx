@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseRubyParenthesesProps from "./BaseRubyParenthesesProps";
 import classNames from "./RubyParentheses.module.scss";
@@ -9,8 +9,14 @@ import type RubyParenthesesProps from "./RubyParenthesesProps";
 
 export default function RubyParentheses<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseRubyParenthesesProps<BaseComponentColorNameType> =
-    RubyParenthesesProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseRubyParenthesesProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = RubyParenthesesProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function RubyParentheses<
   const assignedClassNames: string[] = [classNames["element"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

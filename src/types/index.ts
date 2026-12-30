@@ -9,6 +9,7 @@ export type { default as ColorLightness } from "./ColorLightness";
 export type { default as ColorName } from "./ColorName";
 export type { default as ColorScheme } from "./ColorScheme";
 export type { default as Degree } from "./Degree";
+export type { default as FontFamily } from "./FontFamily";
 export type { default as FontSize } from "./FontSize";
 export type { default as FontWeight } from "./FontWeight";
 export type { default as Gutter } from "./Gutter";

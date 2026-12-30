@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseColumnProps from "./BaseColumnProps";
 import classNames from "../Columns/Columns.module.scss";
@@ -9,8 +9,14 @@ import type ColumnProps from "./ColumnProps";
 
 export default function Column<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseColumnProps<BaseComponentColorNameType> =
-    ColumnProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseColumnProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = ColumnProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -80,7 +86,10 @@ export default function Column<
     assignedClassNames.push(classNames[`is-xlarge-${props.sizeXLarge}`]);
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

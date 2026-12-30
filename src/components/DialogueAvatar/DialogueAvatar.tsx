@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseDialogueAvatarProps from "./BaseDialogueAvatarProps";
 import classNames from "../Dialogue/Dialogue.module.scss";
@@ -9,8 +9,14 @@ import type DialogueAvatarProps from "./DialogueAvatarProps";
 
 export default function DialogueAvatar<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseDialogueAvatarProps<BaseComponentColorNameType> =
-    DialogueAvatarProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseDialogueAvatarProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = DialogueAvatarProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -34,7 +40,10 @@ if (props.hasBorder) {
     assignedClassNames.push(classNames["has-border"]);
   }
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

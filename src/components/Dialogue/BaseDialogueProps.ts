@@ -1,15 +1,11 @@
 import type { Property } from "csstype";
 import type { BaseComponentProps } from "../../models";
-import type {
-  BorderWidth,
-  ColorName,
-  FontSize,
-  SemanticColorName,
-} from "../../types";
+import type { BorderWidth, ColorName, FontFamily, FontSize, SemanticColorName } from "../../types";
 
 export default interface BaseDialogueProps<
   BaseComponentColorNameType extends string,
-> extends BaseComponentProps<BaseComponentColorNameType> {
+  BaseComponentFontFamilyType extends string = FontFamily,
+> extends BaseComponentProps<BaseComponentColorNameType, BaseComponentFontFamilyType> {
   colorName?: ColorName | SemanticColorName;
   avatarSize?: Property.Width;
   borderStyle?: Property.BorderStyle;

@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseInputProps from "./BaseInputProps";
 import classNames from "./Input.module.scss";
@@ -10,8 +10,14 @@ import type InputProps from "./InputProps";
 
 export default function Input<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseInputProps<BaseComponentColorNameType> =
-    InputProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseInputProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = InputProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -63,7 +69,10 @@ export default function Input<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

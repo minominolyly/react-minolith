@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseDialogueNameProps from "./BaseDialogueNameProps";
 import classNames from "../Dialogue/Dialogue.module.scss";
@@ -9,8 +9,14 @@ import type DialogueNameProps from "./DialogueNameProps";
 
 export default function DialogueName<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseDialogueNameProps<BaseComponentColorNameType> =
-    DialogueNameProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseDialogueNameProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = DialogueNameProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function DialogueName<
   const assignedClassNames: string[] = [classNames["dialogue-name"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

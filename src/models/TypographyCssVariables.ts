@@ -7,7 +7,10 @@ export default interface TypographyCssVariables {
       sansSerif?: string | undefined;
       monospace?: string | undefined;
       main?: string | undefined;
+      secondary?: string | undefined;
+      tertiary?: string | undefined;
       accent?: string | undefined;
+      asciiArt?: string | undefined;
       code?: string | undefined;
     };
     size?: {

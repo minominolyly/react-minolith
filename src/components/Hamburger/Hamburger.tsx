@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseHamburgerProps from "./BaseHamburgerProps";
 import classNames from "./Hamburger.module.scss";
@@ -10,8 +10,14 @@ import type HamburgerProps from "./HamburgerProps";
 
 export default function Hamburger<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseHamburgerProps<BaseComponentColorNameType> =
-    HamburgerProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseHamburgerProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = HamburgerProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -50,7 +56,10 @@ export default function Hamburger<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "../Modal/Modal.module.scss";
 import type ModalContentProps from "./ModalContentProps";
@@ -9,8 +9,14 @@ import type BaseModalContentProps from "./BaseModalContentProps";
 
 export default function ModalContent<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseModalContentProps<BaseComponentColorNameType> =
-    ModalContentProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseModalContentProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = ModalContentProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function ModalContent<
   const assignedClassNames = [classNames["modal-content"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -1,8 +1,9 @@
 import type { BaseComponentProps } from "../../models";
-import type { ColorName, SemanticColorName } from "../../types";
+import type { ColorName, FontFamily, SemanticColorName } from "../../types";
 
 export default interface BaseButtonProps<
   BaseComponentColorNameType extends string,
-> extends BaseComponentProps<BaseComponentColorNameType> {
+  BaseComponentFontFamilyType extends string = FontFamily,
+> extends BaseComponentProps<BaseComponentColorNameType, BaseComponentFontFamilyType> {
   colorName?: ColorName | SemanticColorName;
 }

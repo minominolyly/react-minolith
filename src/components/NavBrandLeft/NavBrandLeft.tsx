@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseNavBrandLeftProps from "./BaseNavBrandLeftProps";
 import classNames from "../Nav/Nav.module.scss";
@@ -9,8 +9,14 @@ import type NavBrandLeftProps from "./NavBrandLeftProps";
 
 export default function NavBrandLeft<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseNavBrandLeftProps<BaseComponentColorNameType> =
-    NavBrandLeftProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseNavBrandLeftProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = NavBrandLeftProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function NavBrandLeft<
   const assignedClassNames: string[] = [classNames["nav-brand-left"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseNavAccordionProps from "./BaseNavAccordionProps";
 import classNames from "../Nav/Nav.module.scss";
@@ -9,8 +9,14 @@ import type NavAccordionProps from "./NavAccordionProps";
 
 export default function NavAccordion<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseNavAccordionProps<BaseComponentColorNameType> =
-    NavAccordionProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseNavAccordionProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = NavAccordionProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -85,7 +91,10 @@ export default function NavAccordion<
   }
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

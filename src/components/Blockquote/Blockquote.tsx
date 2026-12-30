@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseBlockquoteProps from "./BaseBlockquoteProps";
 import classNames from "./Blockquote.module.scss";
@@ -10,8 +10,14 @@ import type BlockquoteProps from "./BlockquoteProps";
 
 export default function Blockquote<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseBlockquoteProps<BaseComponentColorNameType> =
-    BlockquoteProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseBlockquoteProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = BlockquoteProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -66,7 +72,10 @@ export default function Blockquote<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseTextareaProps from "./BaseTextareaProps";
 import classNames from "./Textarea.module.scss";
@@ -10,8 +10,14 @@ import type TextareaProps from "./TextareaProps";
 
 export default function Textarea<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseTextareaProps<BaseComponentColorNameType> =
-    TextareaProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseTextareaProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = TextareaProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -53,7 +59,10 @@ export default function Textarea<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

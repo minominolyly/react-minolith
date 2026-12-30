@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseHeadingProps from "./BaseHeadingProps";
 import classNames from "./Heading.module.scss";
@@ -10,8 +10,14 @@ import type { Interpolation, Theme } from "@emotion/react";
 
 export default function Heading<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseHeadingProps<BaseComponentColorNameType> =
-    HeadingProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseHeadingProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = HeadingProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -41,7 +47,10 @@ export default function Heading<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

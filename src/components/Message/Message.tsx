@@ -2,7 +2,7 @@
 
 import type { Interpolation, Theme } from "@emotion/react";
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import classNames from "./Message.module.scss";
 import type MessageProps from "./MessageProps";
@@ -10,8 +10,14 @@ import type BaseMessageProps from "./BaseMessageProps";
 
 export default function Message<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseMessageProps<BaseComponentColorNameType> =
-    MessageProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseMessageProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = MessageProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -52,7 +58,10 @@ export default function Message<
   };
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

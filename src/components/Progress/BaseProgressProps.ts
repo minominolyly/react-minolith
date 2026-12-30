@@ -1,9 +1,10 @@
 import type { BaseComponentProps } from "../../models";
-import type { ColorName, Percentage, SemanticColorName } from "../../types";
+import type { ColorName, FontFamily, Percentage, SemanticColorName } from "../../types";
 
 export default interface BaseProgressProps<
   BaseComponentColorNameType extends string,
-> extends BaseComponentProps<BaseComponentColorNameType> {
+  BaseComponentFontFamilyType extends string = FontFamily,
+> extends BaseComponentProps<BaseComponentColorNameType, BaseComponentFontFamilyType> {
   colorName?: ColorName | SemanticColorName;
   percentage: Percentage;
 }

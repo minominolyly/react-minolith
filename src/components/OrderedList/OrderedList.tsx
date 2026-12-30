@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseOrderedListProps from "./BaseOrderedListProps";
 import classNames from "./OrderedList.module.scss";
@@ -9,8 +9,14 @@ import type OrderedListProps from "./OrderedListProps";
 
 export default function OrderedList<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseOrderedListProps<BaseComponentColorNameType> =
-    OrderedListProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseOrderedListProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = OrderedListProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function OrderedList<
   const assignedClassNames: string[] = [classNames["ordered-list"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

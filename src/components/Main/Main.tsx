@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseMainProps from "./BaseMainProps";
 import classNames from "./Main.module.scss";
@@ -9,8 +9,14 @@ import type MainProps from "./MainProps";
 
 export default function Main<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseMainProps<BaseComponentColorNameType> =
-    MainProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseMainProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = MainProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function Main<
   const assignedClassNames = [classNames["main"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

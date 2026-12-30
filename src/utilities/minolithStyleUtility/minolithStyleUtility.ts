@@ -643,6 +643,21 @@ function getRootStyles<BaseComponentColorNameType extends string>(
               `--${cssVariablePrefix}font-family-accent: ${typography.font.family.accent};`,
             );
           }
+          if (typography.font.family.secondary) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-secondary: ${typography.font.family.secondary};`,
+            );
+          }
+          if (typography.font.family.tertiary) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-tertiary: ${typography.font.family.tertiary};`,
+            );
+          }
+          if (typography.font.family.asciiArt) {
+            rootStyles.push(
+              `--${cssVariablePrefix}font-family-ascii-art: ${typography.font.family.asciiArt};`,
+            );
+          }
           if (typography.font.family.code) {
             rootStyles.push(
               `--${cssVariablePrefix}font-family-code: ${typography.font.family.code};`,

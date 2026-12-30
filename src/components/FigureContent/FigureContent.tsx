@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import type { ColorName } from "../../types";
+import type { ColorName, FontFamily } from "../../types";
 import { baseComponentUtility } from "../../utilities";
 import type BaseFigureContentProps from "./BaseFigureContentProps";
 import classNames from "../Figure/Figure.module.scss";
@@ -9,8 +9,14 @@ import type FigureContentProps from "./FigureContentProps";
 
 export default function FigureContent<
   BaseComponentColorNameType extends string = ColorName | "rainbow",
-  PropsType extends BaseFigureContentProps<BaseComponentColorNameType> =
-    FigureContentProps<BaseComponentColorNameType>,
+  BaseComponentFontFamilyType extends string = FontFamily,
+  PropsType extends BaseFigureContentProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  > = FigureContentProps<
+    BaseComponentColorNameType,
+    BaseComponentFontFamilyType
+  >,
 >(props: PropsType): ReactElement {
   const {
     fore: fore,
@@ -30,7 +36,10 @@ export default function FigureContent<
   const assignedClassNames: string[] = [classNames["figure-content"]];
 
   const { className: assignedClassName, css } =
-    baseComponentUtility.getBaseComponentProps<BaseComponentColorNameType>(
+    baseComponentUtility.getBaseComponentProps<
+      BaseComponentColorNameType,
+      BaseComponentFontFamilyType
+    >(
       props,
       assignedClassNames,
       classNames,

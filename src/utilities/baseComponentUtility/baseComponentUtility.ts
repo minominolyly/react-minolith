@@ -3,15 +3,21 @@ import type { BaseComponentProps } from "../../models";
 import classNameUtility from "../classNameUtility";
 import emotionStyleUtility from "../emotionStyleUtility";
 
-function getBaseComponentProps<ColorNameType extends string>(
-  props: BaseComponentProps<ColorNameType>,
+function getBaseComponentProps<
+  ColorNameType extends string,
+  FontFamilyType extends string,
+>(
+  props: BaseComponentProps<ColorNameType, FontFamilyType>,
   assignedClassNames: string[],
   moduleClassNames: CSSModuleClasses = {},
   optionalCss?: Interpolation<Theme>,
 ) {
   const classNamesToAssign = [
     ...assignedClassNames,
-    ...classNameUtility.getUtilityClassNames<ColorNameType>(props),
+    ...classNameUtility.getUtilityClassNames<
+      ColorNameType,
+      FontFamilyType
+    >(props),
     ...(props.className ? [props.className] : []),
   ];
   const moduleClassNameValues = props.unstyled
@@ -25,7 +31,10 @@ function getBaseComponentProps<ColorNameType extends string>(
           !moduleClassNameValues || !moduleClassNameValues.has(className),
       )
       .join(" "),
-    css: emotionStyleUtility.getEmotionCss(props, optionalCss),
+    css: emotionStyleUtility.getEmotionCss<
+      ColorNameType,
+      FontFamilyType
+    >(props, optionalCss),
   };
 }
 
