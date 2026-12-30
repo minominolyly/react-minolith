@@ -1161,7 +1161,7 @@ function getEmotionCss<
         ? props.fore?.font?.style
         : undefined,
     fontFamily: props.fore?.font?.family
-        ? props.fore?.font?.family
+        ? `var(--${cssVariablePrefix}font-family-${props.fore.font.family})`
         : undefined,
     textTransform: props.fore ? props.fore.textTransform : undefined,
     borderCollapse:
