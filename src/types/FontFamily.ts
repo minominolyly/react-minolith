@@ -5,6 +5,7 @@ type FontFamily =
   | "main"
   | "secondary"
   | "tertiary"
+  | "accent"
   | "ascii-art"
   | "code";
 
